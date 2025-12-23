@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign Up | Lingling</title>
+  <!-- Google Fonts: Quicksand -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body>
+  <div class="split-container">
+    <!-- Left: Signup Form (light yellow) -->
+    <div class="left">
+      <div class="login-box">
+        <div class="login-title">SIGN UP</div>
+        <form action="../php/signUp.php" method="post">
+          <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" name="username" placeholder="Username" required>
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" name="password" id="password" placeholder="Password" autocomplete="new-password" required onkeyup="checkPasswordStrength()">
+            <i class="fa-solid fa-eye toggle-password" id="togglePassword" onclick="togglePasswordField('password', 'togglePassword')"></i>
+          </div>
+          <!-- Password Strength Bar -->
+          <div class="password-strength-meter">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <!-- Optional strength line (matches prototype spacing) -->
+          <div class="strength-row">
+            <span class="label">Strength:</span>
+            <span class="value" id="strengthText">Weak</span>
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" name="password_confirm" id="password_confirm" placeholder="Confirm Password" autocomplete="new-password" required>
+            <i class="fa-solid fa-eye toggle-password" id="togglePasswordConfirm" onclick="togglePasswordField('password_confirm', 'togglePasswordConfirm')"></i>
+          </div>
+          <div class="button-spacing"></div>
+          <button class="login-btn" type="submit">Create Account</button>
+        </form>
+        <div class="form-link">
+          Already have an account?? <a class="bold" href="login.html">Log In here</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Logo & Copy (lavender) -->
+    <div class="right">
+      <div class="right-content">
+        <img class="logo" src="../resources/logo.png" alt="Lingling Logo" />
+        <div class="tagline">Start your Adventure Today!</div>
+        <div class="desc">
+          Turn your biggest dreams into organized, actionable steps.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check password strength
+    function checkPasswordStrength() {
+      const password = document.getElementById("password").value;
+      const strengthBar = document.getElementById("strengthBar");
+      const strengthText = document.getElementById("strengthText");
+      
+      let strength = 0;
+      let strengthLevel = "Weak";
+      let strengthColor = "#D4988F"; // Muted mauve/rose for weak
+      
+      // Check password length (8 characters minimum)
+      if (password.length >= 8) strength++;
+      
+      // Check for lowercase letters
+      if (/[a-z]/.test(password)) strength++;
+      
+      // Check for uppercase letters
+      if (/[A-Z]/.test(password)) strength++;
+      
+      // Check for numbers
+      if (/[0-9]/.test(password)) strength++;
+      
+      // Check for special characters
+      if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength++;
+      
+      // Determine strength level
+      if (strength <= 2) {
+        strengthLevel = "Weak";
+        strengthColor = "#D4988F"; // Muted mauve/rose
+        strengthBar.style.width = "33%";
+      } else if (strength === 3 || strength === 4) {
+        strengthLevel = "Good";
+        strengthColor = "#C9C084"; // Muted gold/olive
+        strengthBar.style.width = "66%";
+      } else if (strength === 5) {
+        strengthLevel = "Strong";
+        strengthColor = "#A8C5A8"; // Muted sage green
+        strengthBar.style.width = "100%";
+      }
+      
+      strengthBar.style.backgroundColor = strengthColor;
+      strengthText.textContent = strengthLevel;
+      strengthText.style.color = strengthColor;
+    }
+
+    // Toggle password visibility with eye icon
+    function togglePasswordField(fieldId, iconId) {
+      const field = document.getElementById(fieldId);
+      const icon = document.getElementById(iconId);
+      
+      if (field.type === "password") {
+        field.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        field.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+  </script>
+</body>
+</html>

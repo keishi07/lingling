@@ -1,0 +1,86 @@
+<!-- Reusable Sidebar -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<!-- Hamburger Icon (Mobile Only) -->
+<button class="hamburger-icon" id="hamburgerBtn" style="display: none; position: fixed; top: 16px; left: 16px; z-index: 1001; background: #DCCEF9; border: none; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; font-size: 20px; color: #4F4369;">
+  <i class="bi bi-list"></i>
+</button>
+
+<aside class="sidebar">
+  <div class="logo-block">
+    <img class="logo" src="../resources/logo.png" alt="Lingling Logo">
+  </div>
+
+  <nav class="nav">
+    <a class="nav-item <?php echo (strpos($_SERVER['PHP_SELF'], 'dashboard.php') !== false) ? 'active' : ''; ?>" href="../php/dashboard.php">
+      <i class="bi bi-house"></i>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-item <?php echo (strpos($_SERVER['PHP_SELF'], 'bucketList.php') !== false) ? 'active' : ''; ?>" href="../php/bucketList.php">
+      <i class="bi bi-bookmark"></i>
+      <span>Bucket List</span>
+    </a>
+    <a class="nav-item <?php echo (strpos($_SERVER['PHP_SELF'], 'notes.php') !== false) ? 'active' : ''; ?>" href="../php/notes.php">
+      <i class="bi bi-sticky"></i>
+      <span>Notes</span>
+    </a>
+    <a class="nav-item <?php echo (strpos($_SERVER['PHP_SELF'], 'expense.php') !== false || strpos($_SERVER['PHP_SELF'], 'savings.php') !== false) ? 'active' : ''; ?>" href="../php/expense.php">
+      <i class="bi bi-wallet2"></i>
+      <span>Finances</span>
+    </a>
+    <a class="nav-item <?php echo (strpos($_SERVER['PHP_SELF'], 'settings.php') !== false) ? 'active' : ''; ?>" href="../php/settings.php">
+      <i class="bi bi-gear"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="logout-wrap">
+    <a class="logout-btn" href="#" id="logoutBtn">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Log Out</span>
+    </a>
+  </div>
+</aside>
+
+<!-- Logout Confirmation Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border: none; border-radius: 12px; box-shadow: 0 8px 24px rgba(79, 67, 105, 0.15);">
+      <div class="modal-header" style="border: none; padding: 24px 24px 16px;">
+        <h5 class="modal-title" id="logoutModalLabel" style="color: #4F4369; font-weight: 700; font-size: 18px;">Confirm Logout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="padding: 0 24px 24px; color: #4F4369;">
+        Are you sure you want to logout?
+      </div>
+      <div class="modal-footer" style="border: none; padding: 0 24px 24px; gap: 12px;">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal" style="color: #4F4369; border-color: #4F4369;">Cancel</button>
+        <a href="../php/logout.php" class="btn" style="background-color: #B4A5C7; color: white; border: none;">Log Out</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('logoutBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    var logoutModal = new bootstrap.Modal(document.getElementById('logoutModal'));
+    logoutModal.show();
+  });
+  
+  // Hamburger functionality
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const sidebar = document.querySelector('.sidebar');
+  
+  hamburgerBtn?.addEventListener('click', () => {
+    sidebar?.classList.toggle('show-dropdown');
+  });
+  
+  document.addEventListener('click', (e) => {
+    if (!sidebar?.contains(e.target) && !hamburgerBtn?.contains(e.target)) {
+      sidebar?.classList.remove('show-dropdown');
+    }
+  });
+</script>

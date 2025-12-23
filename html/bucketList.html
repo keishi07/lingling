@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard | Lingling</title>
+  <!-- Google Fonts: Quicksand -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Sidebar + page styles -->
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      background: var(--right-bg);
+    }
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    .content {
+      flex: 1;
+      background: var(--right-bg);
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Include the sidebar -->
+    <?php /* or server-side include / template partial */ ?>
+    <?php include '../partials/sidebar.html'; ?>
+
+    <main class="content">
+      <!-- Your page content goes here -->
+      <h1>Dashboard Content</h1>
+    </main>
+  </div>
+</body>
+</html>

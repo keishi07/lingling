@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login | Lingling</title>
+  <!-- Google Fonts: Quicksand -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <div class="split-container">
+    <!-- Left: Welcome & Logo -->
+    <div class="left">
+      <div class="left-content">
+        <img class="logo" src="../resources/logo.png" alt="Lingling Logo">
+        <div class="welcome-text">Welcome Back to your Journey!</div>
+        <div class="desc-text">Ready to check off more items? Your lists are waiting.</div>
+      </div>
+    </div>
+
+    <!-- Right: Login Form -->
+    <div class="right">
+      <div class="login-box">
+        <div class="login-title">LOG IN</div>
+        <div class="alert-banner" id="loginAlert" role="alert"></div>
+        <form action="../php/login.php" method="post">
+          <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" name="login" placeholder="Email" autocomplete="username" required>
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" name="password" id="password" placeholder="Password" autocomplete="current-password" required>
+          </div>
+          <div class="show-pass">
+            <input type="checkbox" id="showPassword" onclick="togglePassword()">
+            <label for="showPassword">Show Password</label>
+          </div>
+          <button class="login-btn" type="submit">LOGIN</button>
+        </form>
+        <div class="form-link"><a href="resetPassword.html">Forgot Password?</a></div>
+        <div class="form-link">Don't have an account? <a class="bold" href="signUp.html">Sign up here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const pwd = document.getElementById('password');
+      pwd.type = (pwd.type === 'password') ? 'text' : 'password';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const error = params.get('error');
+      const alertBox = document.getElementById('loginAlert');
+
+      if (error && alertBox) {
+        const messages = {
+          missing: 'Please enter both your email/username and password.',
+          invalid: 'Incorrect credentials. Please check your details and try again.',
+          server: 'Something went wrong while logging in. Please try again later.'
+        };
+
+        alertBox.textContent = messages[error] || 'Login failed. Please try again.';
+        alertBox.classList.add('show');
+
+        setTimeout(() => {
+          alertBox.classList.remove('show');
+          alertBox.textContent = '';
+        }, 3500);
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
